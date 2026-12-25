@@ -24,8 +24,8 @@ else
 fi
 
 # Set environment variable
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
-echo "✓ Environment variable set: VOICEMODE_STT_BASE_URL=$VOICEMODE_STT_BASE_URL"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
+echo "✓ Environment variable set: VOICEMODE_STT_BASE_URLS=$VOICEMODE_STT_BASE_URLS"
 
 # Check server is responding
 if curl -s http://127.0.0.1:2022 > /dev/null 2>&1; then
@@ -57,7 +57,7 @@ echo "  (GPU would be ~3386x real-time if available)"
 echo ""
 echo "To use voice in Claude Code:"
 echo "1. Open a NEW terminal window"
-echo "2. Run: export VOICEMODE_STT_BASE_URL=\"http://127.0.0.1:2022/v1\""
+echo "2. Run: export VOICEMODE_STT_BASE_URLS=\"http://127.0.0.1:2022/v1\""
 echo "3. Run: claude"
 echo "4. Say 'Let's have a voice conversation' to test"
 echo ""

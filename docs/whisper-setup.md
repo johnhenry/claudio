@@ -111,15 +111,15 @@ lsof -i :2022
 
 ```bash
 # Set environment variable to use local Whisper
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 
 # Optional: Set local TTS if you have it
-# export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"
+# export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"
 
 # Add to your shell profile for persistence
-echo 'export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"' >> ~/.bashrc
+echo 'export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"' >> ~/.bashrc
 # or for zsh:
-echo 'export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"' >> ~/.zshrc
+echo 'export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"' >> ~/.zshrc
 ```
 
 ## Step 5: Install Voice Mode MCP
@@ -146,7 +146,7 @@ lsof -i :2022
 # Should show: whisper-se ... TCP localhost:2022 (LISTEN)
 
 # 3. Verify environment variable is set
-echo $VOICEMODE_STT_BASE_URL
+echo $VOICEMODE_STT_BASE_URLS
 # Should output: http://127.0.0.1:2022/v1
 
 # 4. Check Voice Mode MCP is installed
@@ -300,7 +300,7 @@ launchctl start com.whisper.server
 ps aux | grep whisper-server
 
 # 2. Verify environment variable is set in NEW terminal
-echo $VOICEMODE_STT_BASE_URL
+echo $VOICEMODE_STT_BASE_URLS
 
 # 3. Restart Claude Code in a fresh terminal
 exit  # from current Claude session
@@ -320,7 +320,7 @@ kill -9 <PID>
 
 # Or try a different port
 ./build/bin/whisper-server -m models/ggml-base.en.bin --host 127.0.0.1 --port 3022
-# Then update: export VOICEMODE_STT_BASE_URL="http://127.0.0.1:3022/v1"
+# Then update: export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:3022/v1"
 ```
 
 ### API Compatibility Issues

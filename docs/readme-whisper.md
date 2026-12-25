@@ -160,23 +160,23 @@ The whisper-server provides these OpenAI-compatible endpoints:
 
 ```bash
 # Set environment variable to use local Whisper
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 
 # System TTS is used by default for voice responses
 # No additional configuration needed
 
 # Add to your shell profile for persistence
-echo 'export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"' >> ~/.bashrc
+echo 'export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"' >> ~/.bashrc
 # or for zsh:
-echo 'export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"' >> ~/.zshrc
+echo 'export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"' >> ~/.zshrc
 ```
 
 ### Environment Variables
 
 | Variable | Purpose | Example |
 |----------|---------|---------|
-| `VOICEMODE_STT_BASE_URL` | Speech-to-text endpoint | `http://127.0.0.1:2022/v1` |
-| `VOICEMODE_TTS_BASE_URL` | Text-to-speech endpoint | System TTS (default) |
+| `VOICEMODE_STT_BASE_URLS` | Speech-to-text endpoint | `http://127.0.0.1:2022/v1` |
+| `VOICEMODE_TTS_BASE_URLS` | Text-to-speech endpoint | `http://127.0.0.1:8880/v1` (Kokoro), then OpenAI (default) |
 
 ## Step 5: Install Voice Mode MCP
 
@@ -202,7 +202,7 @@ lsof -i :2022
 # Should show: whisper-se ... TCP localhost:2022 (LISTEN)
 
 # 3. Verify environment variable is set
-echo $VOICEMODE_STT_BASE_URL
+echo $VOICEMODE_STT_BASE_URLS
 # Should output: http://127.0.0.1:2022/v1
 
 # 4. Check Voice Mode MCP is installed
@@ -366,7 +366,7 @@ alias whisper-stop='pkill -f whisper-server'
 alias whisper-logs='tail -f /tmp/whisper.log'
 
 # Set Voice Mode environment
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 ```
 
 ### Option 2: Automatic Start (Recommended)
@@ -419,7 +419,7 @@ else
 fi
 
 # Set environment variable
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 echo "✓ Environment variable set"
 
 echo ""
@@ -436,7 +436,7 @@ Make it executable: `chmod +x ~/start-whisper.sh`
 ps aux | grep whisper-server
 
 # 2. Verify environment variable is set in NEW terminal
-echo $VOICEMODE_STT_BASE_URL
+echo $VOICEMODE_STT_BASE_URLS
 
 # 3. Restart Claude Code in a fresh terminal
 exit  # from current Claude session
@@ -456,7 +456,7 @@ kill -9 <PID>
 
 # Or try a different port
 ./build/bin/whisper-server -m models/ggml-base.en.bin --host 127.0.0.1 --port 3022
-# Then update: export VOICEMODE_STT_BASE_URL="http://127.0.0.1:3022/v1"
+# Then update: export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:3022/v1"
 ```
 
 ### API Compatibility Issues
@@ -578,7 +578,7 @@ sudo rm /etc/systemd/system/whisper-server.service
 rm -rf ~/whisper.cpp
 
 # Remove environment variables
-# Edit ~/.bashrc or ~/.zshrc and remove the VOICEMODE_STT_BASE_URL line
+# Edit ~/.bashrc or ~/.zshrc and remove the VOICEMODE_STT_BASE_URLS line
 ```
 
 ## Next Steps
