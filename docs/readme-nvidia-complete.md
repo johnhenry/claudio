@@ -549,8 +549,8 @@ else
 fi
 
 # Set environment variables
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
-export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
+export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"
 
 echo ""
 echo "========================================="
@@ -560,8 +560,8 @@ echo "ASR (Parakeet): http://127.0.0.1:2022"
 echo "TTS (NeMo):     http://127.0.0.1:8880"
 echo ""
 echo "To use with Claude Code:"
-echo "1. export VOICEMODE_STT_BASE_URL=\"http://127.0.0.1:2022/v1\""
-echo "2. export VOICEMODE_TTS_BASE_URL=\"http://127.0.0.1:8880/v1\""
+echo "1. export VOICEMODE_STT_BASE_URLS=\"http://127.0.0.1:2022/v1\""
+echo "2. export VOICEMODE_TTS_BASE_URLS=\"http://127.0.0.1:8880/v1\""
 echo "3. claude"
 echo ""
 if command -v nvidia-smi &> /dev/null; then
@@ -591,23 +591,23 @@ cd ~/nvidia-voice
 
 ```bash
 # Set environment variables for both STT and TTS
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
-export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
+export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"
 
 # Add to your shell profile for persistence
-echo 'export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"' >> ~/.bashrc
-echo 'export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"' >> ~/.bashrc
+echo 'export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"' >> ~/.bashrc
+echo 'export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"' >> ~/.bashrc
 # or for zsh:
-echo 'export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"' >> ~/.zshrc
-echo 'export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"' >> ~/.zshrc
+echo 'export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"' >> ~/.zshrc
+echo 'export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"' >> ~/.zshrc
 ```
 
 ### Environment Variables
 
 | Variable | Purpose | Example |
 |----------|---------|---------|
-| `VOICEMODE_STT_BASE_URL` | Speech-to-text endpoint | `http://127.0.0.1:2022/v1` |
-| `VOICEMODE_TTS_BASE_URL` | Text-to-speech endpoint | `http://127.0.0.1:8880/v1` |
+| `VOICEMODE_STT_BASE_URLS` | Speech-to-text endpoint | `http://127.0.0.1:2022/v1` |
+| `VOICEMODE_TTS_BASE_URLS` | Text-to-speech endpoint | `http://127.0.0.1:8880/v1` |
 
 ## Step 5: Install Voice Mode MCP
 
@@ -633,8 +633,8 @@ lsof -i :2022  # Parakeet ASR
 lsof -i :8880  # NeMo TTS
 
 # 3. Verify environment variables are set
-echo "STT: $VOICEMODE_STT_BASE_URL"
-echo "TTS: $VOICEMODE_TTS_BASE_URL"
+echo "STT: $VOICEMODE_STT_BASE_URLS"
+echo "TTS: $VOICEMODE_TTS_BASE_URLS"
 
 # 4. Check Voice Mode MCP is installed
 claude mcp list | grep voice-mode
@@ -835,8 +835,8 @@ if ! pgrep -f "parakeet_server.py" > /dev/null; then
 fi
 
 # Set Voice Mode environment variables
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
-export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
+export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"
 ```
 
 ### Option 2: Manual Control Script
@@ -890,8 +890,8 @@ Make it executable: `chmod +x ~/nvidia-voice-control.sh`
 ps aux | grep -E "parakeet_server|nemo_tts_server"
 
 # 2. Verify environment variables in NEW terminal
-echo "STT: $VOICEMODE_STT_BASE_URL"
-echo "TTS: $VOICEMODE_TTS_BASE_URL"
+echo "STT: $VOICEMODE_STT_BASE_URLS"
+echo "TTS: $VOICEMODE_TTS_BASE_URLS"
 
 # 3. Restart Claude Code in fresh terminal
 exit  # from current Claude session

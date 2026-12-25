@@ -364,23 +364,23 @@ lsof -i :2022
 
 ```bash
 # Set environment variable to use local Parakeet
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 
 # System TTS is used by default for voice responses
 # No additional configuration needed
 
 # Add to your shell profile for persistence
-echo 'export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"' >> ~/.bashrc
+echo 'export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"' >> ~/.bashrc
 # or for zsh:
-echo 'export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"' >> ~/.zshrc
+echo 'export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"' >> ~/.zshrc
 ```
 
 ### Environment Variables
 
 | Variable | Purpose | Example |
 |----------|---------|---------|
-| `VOICEMODE_STT_BASE_URL` | Speech-to-text endpoint | `http://127.0.0.1:2022/v1` |
-| `VOICEMODE_TTS_BASE_URL` | Text-to-speech endpoint | System TTS (default) |
+| `VOICEMODE_STT_BASE_URLS` | Speech-to-text endpoint | `http://127.0.0.1:2022/v1` |
+| `VOICEMODE_TTS_BASE_URLS` | Text-to-speech endpoint | `http://127.0.0.1:8880/v1` (Kokoro), then OpenAI (default) |
 
 ## Step 6: Install Voice Mode MCP
 
@@ -407,7 +407,7 @@ lsof -i :2022
 # Should show: python ... TCP localhost:2022 (LISTEN)
 
 # 3. Verify environment variable is set
-echo $VOICEMODE_STT_BASE_URL
+echo $VOICEMODE_STT_BASE_URLS
 # Should output: http://127.0.0.1:2022/v1
 
 # 4. Check Voice Mode MCP is installed
@@ -606,7 +606,7 @@ else
 fi
 
 # Set environment variable
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 echo "✓ Environment variable set"
 
 # Check server is responding
@@ -631,7 +631,7 @@ fi
 echo ""
 echo "To use voice in Claude Code:"
 echo "1. Start a new terminal"
-echo "2. Run: export VOICEMODE_STT_BASE_URL=\"http://127.0.0.1:2022/v1\""
+echo "2. Run: export VOICEMODE_STT_BASE_URLS=\"http://127.0.0.1:2022/v1\""
 echo "3. Run: claude"
 echo "4. Say 'Let's have a voice conversation' to test"
 ```
@@ -651,7 +651,7 @@ if ! pgrep -f "server.py" > /dev/null; then
 fi
 
 # Set Voice Mode environment
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 ```
 
 ## Troubleshooting
@@ -662,7 +662,7 @@ export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
 ps aux | grep server.py
 
 # 2. Verify environment variable in NEW terminal
-echo $VOICEMODE_STT_BASE_URL
+echo $VOICEMODE_STT_BASE_URLS
 
 # 3. Restart Claude Code in fresh terminal
 exit  # from current Claude session
@@ -682,7 +682,7 @@ kill -9 <PID>
 
 # Or try a different port
 # Edit server.py to use port 3022
-# Then update: export VOICEMODE_STT_BASE_URL="http://127.0.0.1:3022/v1"
+# Then update: export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:3022/v1"
 
 # Check Python version (must be 3.8-3.11)
 python --version
@@ -844,7 +844,7 @@ pkill -f server.py
 rm -rf ~/parakeet-asr
 
 # Remove environment variables
-# Edit ~/.bashrc or ~/.zshrc and remove the VOICEMODE_STT_BASE_URL line
+# Edit ~/.bashrc or ~/.zshrc and remove the VOICEMODE_STT_BASE_URLS line
 ```
 
 ## Next Steps

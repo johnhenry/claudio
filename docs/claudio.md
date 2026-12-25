@@ -88,7 +88,7 @@ cd ~/whisper.cpp
 #### Step 1.3: Configure Voice Mode
 
 ```bash
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 ```
 
 **Performance**: ~50x real-time on Apple Silicon, ~30x on Intel
@@ -221,7 +221,7 @@ python server.py
 #### Step 2.6: Configure Voice Mode
 
 ```bash
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 ```
 
 **Performance**: 
@@ -266,7 +266,7 @@ python app.py
 #### Configure Voice Mode
 
 ```bash
-export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"
+export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"
 ```
 
 **Voices**: Multiple languages and styles included
@@ -308,7 +308,7 @@ Create `~/nemo-tts/server.py` with FastAPI wrapper (see full code in readme.para
 #### Step 3.4: Configure Voice Mode
 
 ```bash
-export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"
+export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"
 ```
 
 **Performance**: 900x real-time on GPU, 5x on CPU
@@ -331,8 +331,8 @@ cd ~/kokoro
 docker compose up -d
 
 # 3. Configure Voice Mode
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
-export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
+export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"
 
 # 4. Install Voice Mode MCP
 claude mcp add --scope user voice-mode uvx voice-mode
@@ -355,8 +355,8 @@ cd ~/nemo-tts && source bin/activate
 python server.py &
 
 # 3. Configure Voice Mode
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
-export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
+export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"
 
 # 4. Start Claude
 claude
@@ -380,13 +380,13 @@ if [ -d ~/whisper.cpp ]; then
     cd ~/whisper.cpp
     nohup ./build/bin/whisper-server -m models/ggml-base.en.bin \
           --host 127.0.0.1 --port 2022 > /tmp/stt.log 2>&1 &
-    export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+    export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 elif [ -f ~/parakeet-asr/server.py ]; then
     echo "Starting Parakeet STT..."
     cd ~/parakeet-asr
     source bin/activate
     nohup python server.py > /tmp/stt.log 2>&1 &
-    export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+    export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 fi
 
 # Detect and start TTS service
@@ -394,18 +394,18 @@ if [ -d ~/kokoro ]; then
     echo "Starting Kokoro TTS..."
     cd ~/kokoro
     docker compose up -d
-    export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"
+    export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"
 elif [ -f ~/nemo-tts/server.py ]; then
     echo "Starting NeMo TTS..."
     cd ~/nemo-tts
     source bin/activate
     nohup python server.py > /tmp/tts.log 2>&1 &
-    export VOICEMODE_TTS_BASE_URL="http://127.0.0.1:8880/v1"
+    export VOICEMODE_TTS_BASE_URLS="http://127.0.0.1:8880/v1"
 fi
 
 echo "Voice Mode Ready!"
-echo "STT: $VOICEMODE_STT_BASE_URL"
-echo "TTS: $VOICEMODE_TTS_BASE_URL"
+echo "STT: $VOICEMODE_STT_BASE_URLS"
+echo "TTS: $VOICEMODE_TTS_BASE_URLS"
 echo ""
 echo "Start Claude with: claude"
 ```
@@ -446,12 +446,12 @@ echo "Start Claude with: claude"
 ps aux | grep -E "whisper|parakeet|server.py"
 
 # 2. Verify environment variables (in new terminal)
-echo $VOICEMODE_STT_BASE_URL
-echo $VOICEMODE_TTS_BASE_URL
+echo $VOICEMODE_STT_BASE_URLS
+echo $VOICEMODE_TTS_BASE_URLS
 
 # 3. Restart Claude in fresh terminal
 exit
-export VOICEMODE_STT_BASE_URL="http://127.0.0.1:2022/v1"
+export VOICEMODE_STT_BASE_URLS="http://127.0.0.1:2022/v1"
 claude
 
 # 4. Check MCP connection
